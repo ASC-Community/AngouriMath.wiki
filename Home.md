@@ -1,5 +1,16 @@
-Welcome to the AngouriMath wiki!
+<h2>Welcome to the AngouriMath wiki!</h2>
 
-AM is the first C#-written symbolic algebra library implemented for .NET. It is an open-source project that can be used however you want (see [license](https://github.com/asc-community/MathS/blob/master/LICENSE.md) for more details). So far, it is fairly simple, but we hope to once surpass SymPy or similar projects in some functions.
+This is going to be a guideline to most important functions and types of the library.
 
-Code documentation for contributors & developers will be added soon.
+Here are resources aside from Wiki:
+<ul>
+<li>
+<a href="https://am.angouri.org/">Website</a>
+</li>
+<li>
+<a href="https://github.com/asc-community/AngouriMath/">GitHub</a>
+</li>
+<li>
+<a href="https://am.angouri.org/docs/namespaces.html">Full docs</a>
+</li>
+</ul>
