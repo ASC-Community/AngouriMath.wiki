@@ -1,6 +1,6 @@
 <h2>AngouriMath.Terminal</h2>
 
-<img width="700" align="right" src="https://raw.githubusercontent.com/asc-community/AngouriMath/245b1a5735c206d919e9dbcaae0483a97ced299e/Sources/Terminal/terminal.gif">
+<img width="500" align="right" src="https://raw.githubusercontent.com/asc-community/AngouriMath/245b1a5735c206d919e9dbcaae0483a97ced299e/Sources/Terminal/terminal.gif">
 
 This is a CLI (command line interface) way to communicate with AngouriMath.Interactive. The "language" of communications is F#: great functional-first .NET language.
 
