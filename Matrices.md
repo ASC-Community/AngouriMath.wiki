@@ -12,6 +12,7 @@ var m = MathS.Matrix(new Entity[,]
 ```
 It has two rows and three columns. You can access them by normal indexing, where the first index
 is the number of row, and the second one is the number of column:
+<!-- amcheck:continues -->
 ```cs
 Console.WriteLine(m[0, 2]); // prints the second element of the zero-th row
 ```
@@ -21,11 +22,12 @@ Output:
 ```
 
 Let us print a matrix:
+<!-- amcheck:continues -->
 ```cs
 Console.WriteLine(m);
 ```
 Output:
-```cs
+```
 [[1, 2, 3], [4, 5, 6]]
 ```
 
@@ -51,11 +53,12 @@ Output:
 
 This creates a column vector. We can verify it by addressing `RowCount` and `ColumnCount` properties of 
 the vector:
+<!-- amcheck:continues -->
 ```cs
 Console.WriteLine(v.RowCount + " " + v.ColumnCount);
 ```
 Output:
-```cs
+```
 4 1
 ```
 
@@ -320,11 +323,13 @@ AngouriMath.Entity+Number+Integer
 
 Applying `Abs` onto a vector will compute its absolute length, as a sum of squares of its elements:
 ```cs
+using AngouriMath.Extensions;
+
 Console.WriteLine("(| [ a, b, c ] |)".Simplify());
 Console.WriteLine("(| [ 2, 3, 6 ] |)".EvalNumerical());
 ```
 Output:
-```cs
+```
 sqrt(a ^ 2 + b ^ 2 + c ^ 2)
 7
 ```

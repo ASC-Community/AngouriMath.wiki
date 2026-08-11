@@ -23,14 +23,15 @@ Output:
 ```
 derivative(a and x, x)
 ```
-It will also happen with subexpressions when they cannot be evaluated. For example,
+Adding a number to a set adds it to every element, so differentiating one differentiates
+every element — and the two derivatives here coincide, leaving a one-element set:
 ```cs
 Entity expr = "{ 1, 2 } + sin(x)";
 Console.WriteLine(expr.Differentiate("x"));
 ```
 Output:
 ```
-derivative({ 1, 2 }, x) + cos(x)
+{ cos(x) }
 ```
 
 You can also use this node in your expressions, and if the first argument of this node
@@ -41,7 +42,7 @@ Entity expr = "x derivative(sin(x) + a x, x) + 16";
 Console.WriteLine(expr.Simplify());
 ```
 Output:
-```cs
+```
 16 + (cos(x) + a) * x
 ```
 
@@ -54,7 +55,7 @@ Entity expr2 = "derivative(derivative(sin(x), x), x)";
 Console.WriteLine(expr2.Simplify().InnerSimplified);
 ```
 Output:
-```cs
+```
 -sin(x)
 -sin(x)
 ```

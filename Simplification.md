@@ -13,10 +13,10 @@ foreach (var alt in expr.Alternate(5))
 Output:
 ```
 sin(x / a) + cos(3) + sqrt(e - x)
+cos(3) + sqrt(e - x) + sin(x / a)
 cos(3) + sin(x / a) + sqrt(e - x)
-sin(x / a) + cos(3) + sqrt(e - x)
 cos(3) + sin(1 / a * x) + sqrt(e + -x)
-```	
+```
 The only argument of this method is responsible for the number of iterations
 the simplification will go through.
 

@@ -53,14 +53,18 @@ Output:
 The supported types are: `int`, `long`, `float`, `double`, `Complex`, `BigInteger`. Let us consider
 an example, where `int` is upcasted to a `Complex`:
 ```cs
+using System.Numerics;
+
 Entity expr = "x + y";
 var f = expr.Compile<Complex, int, Complex>("x", "y");
 Console.WriteLine(f(new(4, 5), 5));
 ```
 Output:
 ```
-(9, 5)
+<9; 5>
 ```
+`Complex` here is `System.Numerics.Complex`, and the printed form is that type's own —
+it was `(9, 5)` before .NET 8 changed it.
 
 You can pass up to 8 type parameters excluding the one for output.
 
@@ -85,6 +89,7 @@ expression of type `Entity` into a Linq.Expression.
 `Entity`. Although allowed, it is not recommended to rely on the third argument's value. Instead,
 we encourage to use it as a type holder and switch over it when looking for a good node. For example,
 that is a fragment of code for this ruleset:
+<!-- amcheck:skip a fragment, not a whole sample -->
 ```cs
 ...
 return typeHolder switch
@@ -129,7 +134,7 @@ Console.WriteLine(f.Call(4, 5));
 ```
 Output:
 ```
-(9, 0)
+<9; 0>
 ```
 
 It is not as fast and flexible as `Compile<>`.

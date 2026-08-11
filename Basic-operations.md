@@ -36,16 +36,19 @@ Output:
 a * x + b
 ```
 
-Method `Latexise` returns a <a href="https://en.wikipedia.org/wiki/LaTeX">LaTeX</a>
+Method `Latexize` returns a <a href="https://en.wikipedia.org/wiki/LaTeX">LaTeX</a>
 code that can be then rendered into an image.
 Example:
 ```cs
 Entity expr = "a / b + sqrt(c)";
-Console.WriteLine(expr.Latexise());
+Console.WriteLine(expr.Latexize());
 ```
 Output:
 ```
 \frac{a}{b}+\sqrt{c}
 ```
 
-Extensions: `string.Latexise()`, `string.ToEntity()`.
+It was spelled `Latexise` before 2.0; see
+<a href="https://github.com/asc-community/AngouriMath/blob/master/BREAKING-CHANGES.md">BREAKING-CHANGES.md</a>.
+
+Extensions: `string.Latexize()`, `string.ToEntity()`, in namespace `AngouriMath.Extensions`.

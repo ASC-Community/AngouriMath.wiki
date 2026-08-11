@@ -15,6 +15,7 @@ thread.
 Let us consider a particular example. When AM cannot solve an equation analytically, it would
 apply numerical methods to solve it, for example, that of Newton.
 Example:
+<!-- amcheck:nooutput the printed set is abbreviated on purpose -->
 ```cs
 Entity expr = "x + sin(x) = 0";
 Console.WriteLine(expr.Solve("x"));
@@ -23,7 +24,8 @@ Will print:
 ```
 { 10.712... + 3.103...i, ... }
 ```
-(Major share of the result was omitted under "...")
+(Major share of the result was omitted under "...", and every root is given to full
+precision rather than to three digits.)
 
 This equation does not have a elementary roots (except for 0). We want to restrict it to solving
 only analytically, and if it cannot solve it so, it should not apply Newton's method. Let us
@@ -45,12 +47,14 @@ solution was found.
 Summing up, the syntax has two options.
 
 The first one is more convenient:
+<!-- amcheck:skip names a setting only as a placeholder -->
 ```cs
 using var _ = MathS.Settings.SomeSetting.Set(SomeValue);
 // code
 ```
 
 The second one might be useful for parts, when the setting should be reverted before the method ends:
+<!-- amcheck:skip names a setting only as a placeholder -->
 ```cs
 using (var _ = MathS.Settings.SomeSetting.Set(SomeValue))
 {

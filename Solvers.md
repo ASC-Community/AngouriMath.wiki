@@ -10,7 +10,7 @@ Entity expr = "2sin(a x) - b";
 Console.WriteLine(expr.SolveEquation("x"));
 ```
 Output:
-```cs
+```
 { (arcsin(b / 2) + 2 * pi * n_1) / a, (pi - arcsin(b / 2) + 2 * pi * n_1) / a }
 ```
 
@@ -62,9 +62,13 @@ Console.WriteLine(expr2.Solve("x").Simplify());
 ```
 Output:
 ```
-((-oo; -sqrt(24) / 4) \/ (sqrt(24) / 4; +oo)) /\ (0; +oo)
-(-oo; -sqrt(24) / 4) \/ (sqrt(24) / 4; +oo) \/ (0; +oo)
+(abs(-sqrt(6)) / 2; +oo)
+(-oo; -1/2 * abs(-sqrt(6))) \/ (abs(-sqrt(6)) / 2; +oo) \/ (0; +oo)
 ```
+The endpoints of a quadratic inequality are written as `|a|`, which is right for either
+sign of a symbolic coefficient. Here the coefficients are concrete and `abs(-sqrt(6))`
+ought to have folded to `sqrt(6)`; that it does not is
+<a href="https://github.com/asc-community/AngouriMath/issues/881">#881</a>.
 
 Extension: `string.Solve(Variable)`.
 
@@ -81,7 +85,7 @@ if (solutions is Entity.Set.FiniteSet finiteSet)
 }
 ```
 Output:
-```cs
+```
 Root: (-b - sqrt(b ^ 2 - 4 * a * c)) / (2 * a)
 Root: (-b + sqrt(b ^ 2 - 4 * a * c)) / (2 * a)
 ```
@@ -97,6 +101,7 @@ var system = Equations(
 );
 ```
 This creates an instance of `EquationSystem`. Let us print it out:
+<!-- amcheck:continues -->
 ```cs
 Console.WriteLine(system);
 ```
@@ -118,11 +123,30 @@ Console.WriteLine(system.Solve("x", "y"));
 ```
 Output:
 ```
-Matrix[2 x 2]
-(1 - sqrt(-11)) / (-2)          -((1 - sqrt(-11)) / (-2)) ^ 2
-(1 + sqrt(-11)) / (-2)          -((1 + sqrt(-11)) / (-2)) ^ 2
+[[-(-(5 - sqrt(-11)) / 2 + 3), (5 - sqrt(-11)) / 2], [-(-(5 + sqrt(-11)) / 2 + 3), (5 + sqrt(-11)) / 2]]
 ```
 The first (left) column are values for `x`, the right one for `y`. The first row
 is the first solution set, the second row is the second one.
+
+Every entry here is `x = (-1 ± sqrt(-11)) / 2` and `y = x + 3` written the long way round.
+`ToString(multilineFormat: true)` lays the matrix out as a grid, which is easier to read:
+```cs
+var system = Equations(
+    "x2 + y",
+    "y - x - 3"
+);
+var solutions = (Entity.Matrix)system.Solve("x", "y");
+Console.WriteLine(solutions.ToString(multilineFormat: true));
+```
+Output:
+```
+Matrix[2 x 2]
+-(-(5 - sqrt(-11)) / 2 + 3)   (5 - sqrt(-11)) / 2           
+-(-(5 + sqrt(-11)) / 2 + 3)   (5 + sqrt(-11)) / 2           
+```
+`Simplify()` on the matrix does not shorten these, because `Simplify` rewrites the node it
+is given and not the entries inside it —
+<a href="https://github.com/asc-community/AngouriMath/issues/882">#882</a>. Simplifying an
+entry on its own does work, so read the entries out and simplify each.
 
 Extensions: `(string, string).Solve(Variable, Variable)`, `(string, string, string).Solve(Variable, Variable, Variable)`, etc.

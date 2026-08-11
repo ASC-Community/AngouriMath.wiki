@@ -5,7 +5,9 @@ type of `Entity`.
 <h2>The very basics of creating an expression</h2>
 
 Include the main namespace of the library:
+```cs
 using AngouriMath;
+```
 Now, let us create a simple arithmetic expression. 
 
 
@@ -45,15 +47,19 @@ var a08 = Complex.Create(EDecimal.FromDecimal(32.4m), EDecimal.FromInt32(434));
 
 <h2>Easy way to create an expression</h2>
 
-Now, let us shorten the creation of an expression and parse it from an expression. Here are two
-lines of the equivalent code:
+Now, let us shorten the creation of an expression and parse it from an expression. These two
+lines are equivalent:
 ```cs
 Entity a = "x^2 + x + 4 / 5 + sqrt(5)";
+```
+```cs
 var a = FromString("x^2 + x + 4 / 5 + sqrt(5)");
 ```
-In some cases we can omit operators, for example, here are equivalent lines:
+In some cases we can omit operators, so these two are equivalent as well:
 ```cs
 Entity a = "x2 + 4y";
+```
+```cs
 Entity a = "x^2 + 4*y";
 ```
 
@@ -96,8 +102,8 @@ Entity expr = "a * x + 2";
 foreach (var subExpr in expr.Nodes)
     Console.WriteLine(subExpr);
 ```
-The output will be the following:
-```cs
+Output:
+```
 a * x + 2
 a * x
 a
@@ -121,10 +127,11 @@ static Entity Diff(Entity expr, Variable var)
 ```
 Thanks to C#9's pattern matching, now we can this easily switch over different types of an expression.
 Let us run the given function:
+<!-- amcheck:continues -->
 ```cs
 Console.WriteLine(Diff("a x + 3sin(x + c)", "x"));
 ```
-The output will be the following:
+Output:
 ```
 0 * x + 1 * a + 0 * sin(x + c) + cos(x + c) * (1 + 0) * 3
 ```

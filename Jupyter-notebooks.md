@@ -7,6 +7,7 @@ is now convenient to use in Jupyter notebooks. Provided that you already install
 both Jupyter and dotnet/interactive, this is the way you enable Jupyter's features
 for AM:
 
+<!-- amcheck:skip a notebook directive, not F# the compiler sees -->
 ```fs
 #r "nuget:AngouriMath.Interactive, *-*"
 ```

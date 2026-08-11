@@ -6,12 +6,12 @@ The library has its <a href="https://www.nuget.org/packages/AngouriMath.FSharp/"
 for the F# language. This makes it easier to use the library for projects, written in
 F#. Example:
 ```fs
-open Functions
-open AngouriMath
-open Core
+open AngouriMath.FSharp.Core
+open AngouriMath.FSharp.Functions
+open AngouriMath.FSharp.Shortcuts
 
 printfn "%O" (asNumber "2 + 3")
-printfn "%O" (``dy/dx`` "x2 + a x")
+printfn "%O" (``d/dx`` "x2 + a x")
 printfn "%O" (``int [dx]`` "x2 + e")
 printfn "%O" (``lim x->0`` "sin(a x) / x")
 ```
@@ -19,9 +19,14 @@ Output:
 ```
 5
 2 * x + a
-x ^ 3 / 3 + e * x
+x ^ 3 / 3 + e * x + C
 a
 ```
+
+The three modules divide up like this: `Core` converts to and from `Entity`, `Functions`
+carries the operations with every argument given, and `Shortcuts` holds the forms that
+fix `x` as the variable — `` `d/dx` ``, `` `int [dx]` ``, `` `lim x->0` ``,
+`` `lim x->+oo` `` and the rest.
 
 
 Nonetheless, you still can call methods from the C# library itself in your code.

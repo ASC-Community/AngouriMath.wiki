@@ -13,12 +13,15 @@ Example:
 Entity expr = "2 + 3";
 Console.WriteLine(expr.EvalNumerical()); // 5
 Entity expr2 = "true implies false";
-Console.WriteLine(expr2.EvalBoolean()); // false
+Console.WriteLine(expr2.EvalBoolean()); // False
 ```
+A `Boolean` prints as `True` or `False`; the parser reads either case, so both
+`true` and `True` are accepted on the way in.
 
 If the given expression cannot be represented as the requested type, for example,
 the result is a set, or the expression contains unresolved variables, exception
 `CannotEvalException`. Example:
+<!-- amcheck:compile every line throws on purpose -->
 ```cs
 Entity expr = "2 + 3 + a";
 Console.WriteLine(expr.EvalNumerical()); // throws, as "a" is unknown
@@ -35,6 +38,8 @@ do not call `EvalNumerical()` if `EvaluableNumerical` is false.
 Once evaluated, the result might be converted into a primitive via explicit cast.
 Example:
 ```cs
+using System.Numerics;
+
 Entity expr = "3 / 5";
 double evalDouble = (double)expr.EvalNumerical();
 Console.WriteLine(evalDouble);
@@ -46,11 +51,15 @@ Console.WriteLine(evalInt);
 Output:
 ```
 0.6
-(0.6, 0)
+<0.6; 0>
 0
 ```
+Here `Complex` is `System.Numerics.Complex`, so the middle line is that type's own
+formatting — it was `(0.6, 0)` before .NET 8 changed it.
+
 If a number cannot be converted into the given primitive, a `NumberCastException`
 will be thrown. Example:
+<!-- amcheck:compile throws on purpose -->
 ```cs
 Entity expr = "3 / 5 + i";
 double evalDouble = (double)expr.EvalNumerical(); // throws NumberCastException

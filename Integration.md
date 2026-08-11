@@ -9,6 +9,16 @@ Console.WriteLine(expr.Integrate("x"));
 ```
 Output:
 ```
+a * x ^ 3 / 3 + b * x ^ 2 / 2 + C
+```
+An antiderivative is only defined up to a constant, and `C` is that constant. It is an
+ordinary variable, so substituting zero for it picks the antiderivative through the origin:
+```cs
+Entity expr = "a x2 + b x";
+Console.WriteLine(expr.Integrate("x").Substitute("C", 0).InnerSimplified);
+```
+Output:
+```
 a * x ^ 3 / 3 + b * x ^ 2 / 2
 ```
 
@@ -29,10 +39,13 @@ Console.WriteLine(expr.Simplify());
 ```
 Output:
 ```
-x ^ 3 / 3 - cos(x)
+C - cos(x) + x ^ 3 / 3
 ```
 
-Extension: `string.Integrate(Variable)`.
+Extension: `string.Integrate(Variable)`, in namespace `AngouriMath.Extensions`.
 
-As for now, 17.03.2021, AM does not support advanced algorithms of integration. Make sure
-to stay on the most recent version to track updates.
+What the integrator does: a table of standard forms, splitting a sum, partial fractions
+over a denominator with a rational root, integration by parts, and trigonometric
+substitution. It is not a decision procedure — there is no Risch implementation — so
+plenty of integrands come back as an unevaluated `integral` node. That is the honest
+answer and not an error: `NaN` would mean the integral does not exist.

@@ -21,7 +21,9 @@ as obvious and convenient as possible, and could not afford passing this token t
 all methods in the library.
 
 The solution is to set your token to a local threading context. We use `AsyncLocal<T>`
-internally. Here is a sample code which shows how to interrupt a method:
+internally. Here is a sample code which shows how to interrupt a method — it is written
+against a UI, so `InputText` and `LabelState` are that application's controls:
+<!-- amcheck:skip written against a UI's controls -->
 ```cs
 var cancellationTokenSource = new CancellationTokenSource();
 
