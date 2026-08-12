@@ -62,13 +62,12 @@ Console.WriteLine(expr2.Solve("x").Simplify());
 ```
 Output:
 ```
-(abs(-sqrt(6)) / 2; +oo)
-(-oo; -1/2 * abs(-sqrt(6))) \/ (abs(-sqrt(6)) / 2; +oo) \/ (0; +oo)
+(sqrt(6) / 2; +oo)
+(-oo; -1/2 * sqrt(6)) \/ (sqrt(6) / 2; +oo) \/ (0; +oo)
 ```
-The endpoints of a quadratic inequality are written as `|a|`, which is right for either
-sign of a symbolic coefficient. Here the coefficients are concrete and `abs(-sqrt(6))`
-ought to have folded to `sqrt(6)`; that it does not is
-<a href="https://github.com/asc-community/AngouriMath/issues/881">#881</a>.
+The endpoints of a quadratic inequality are written as `|a|`, which is the form that is right
+for either sign of a symbolic coefficient. Where the coefficient is concrete, as here, the
+absolute value folds away.
 
 Extension: `string.Solve(Variable)`.
 
