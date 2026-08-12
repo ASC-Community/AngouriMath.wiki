@@ -26,9 +26,10 @@ Welcome to the AngouriMath wiki. These pages are the guide; the
 [Jupyter notebooks](Jupyter-notebooks) ·
 [Terminal](Terminal)
 
-The pages describe **2.0.0**. Several answers changed between 1.x and 2.0 because the old
-ones were wrong, and every one of them is listed with both values in
+The pages describe **2.1.0**. Answers changed in both 2.0.0 and 2.1.0 because the old ones were
+wrong, and every one of them is listed with both values, under a heading per release, in
 <a href="https://github.com/asc-community/AngouriMath/blob/master/BREAKING-CHANGES.md">BREAKING-CHANGES.md</a>.
+2.1.0 is a drop-in replacement for 2.0.0.
 
 ---
 
