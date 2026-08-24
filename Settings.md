@@ -38,11 +38,13 @@ Console.WriteLine(expr.Solve("x"));
 ```
 Output:
 ```
-{  }
+{ x : sin(x) + x = 0 }
 ```
 
-As it can be seen, it does not apply the Newton's method when solving, even if no analytical 
-solution was found.
+As it can be seen, it does not apply the Newton's method when solving, even if no analytical
+solution was found. The answer is the equation restated as a set builder, which is how the library
+says that nothing settled this rather than that there is nothing to find: an empty set would be a
+claim that the equation has no roots, and it has one at 0.
 
 Summing up, the syntax has two options.
 
