@@ -38,7 +38,7 @@ Console.WriteLine(expr.Solve("x"));
 ```
 Output:
 ```
-{ x : sin(x) + x = 0 }
+{ x : x + sin(x) = 0 }
 ```
 
 As it can be seen, it does not apply the Newton's method when solving, even if no analytical
