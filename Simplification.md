@@ -65,3 +65,47 @@ To simplify the latter case, call `Simplify`.
 Same way as with `Evaled`, consider `InnerSimplified` as a free-to-call property.
 
 Extension: `string.Simplify()`.
+
+<h2>Conditions on the answer: `provided`</h2>
+
+A rewrite that removes a singularity carries a condition, so that the answer does not claim a
+value the input never had. `x/x` has no value at zero; `1` has one; so the simplified form says
+where it stands for the input:
+```cs
+Entity expr = "x / x";
+Console.WriteLine(expr.Simplify());
+```
+Output:
+```
+1 provided not x = 0
+```
+`a provided c` is `a` where `c` holds and has no value where it does not. A condition the answer
+already states on its own is not written twice: the derivative of `x ^ x` is `0 ^ 0` at zero and
+the derivative of `ln(x) / x` is a quotient by `x ^ 2`, and each excludes zero by its own domain
+condition, so a `provided not x = 0` beside either says nothing and is dropped.
+```cs
+Entity expr = "x ^ x";
+Console.WriteLine(expr.Differentiate("x").Simplify());
+Entity expr2 = "ln(x) / x";
+Console.WriteLine(expr2.Differentiate("x").Simplify());
+```
+Output:
+```
+(1 + ln(x)) * x ^ x
+(1 - ln(x)) / x ^ 2
+```
+What decides it is the expression's own domain condition, read in the codomain the question is
+asked in (`Entity.DomainConditionIn`, under `MathS.Settings.Codomain`): a quotient accepts a
+nonzero divisor, a power a nonzero base or a positive exponent, a tangent an argument whose
+cosine is nonzero, and so on. A condition that only excludes points that domain condition
+already excludes is redundant, whatever shape the expression has:
+```cs
+Entity expr = "tan(x) provided not cos(x) = 0";
+Console.WriteLine(expr.Simplify());
+```
+Output:
+```
+tan(x)
+```
+A condition the expression does not state stays — `1 / (1 + x ^ 2) provided not x = 0` keeps
+its clause, since the quotient is defined at zero and the condition takes that point away.
