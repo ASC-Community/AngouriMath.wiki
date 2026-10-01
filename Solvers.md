@@ -63,7 +63,7 @@ Console.WriteLine(expr2.Solve("x").Simplify());
 Output:
 ```
 (sqrt(6) / 2; +oo)
-(-oo; -1/2 * sqrt(6)) \/ (sqrt(6) / 2; +oo) \/ (0; +oo)
+(-oo; -1/2 * sqrt(6)) \/ (0; +oo)
 ```
 The endpoints of a quadratic inequality are written as `|a|`, which is the form that is right
 for either sign of a symbolic coefficient. Where the coefficient is concrete, as here, the

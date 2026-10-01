@@ -91,7 +91,7 @@ Console.WriteLine(expr2.Differentiate("x").Simplify());
 ```
 Output:
 ```
-(1 + ln(x)) * x ^ x
+x ^ x * (1 + ln(x))
 (1 - ln(x)) / x ^ 2
 ```
 What decides it is the expression's own domain condition, read in the codomain the question is

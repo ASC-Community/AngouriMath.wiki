@@ -43,7 +43,7 @@ Console.WriteLine(expr.Simplify());
 ```
 Output:
 ```
-16 + (cos(x) + a) * x
+16 + x * (cos(x) + a)
 ```
 
 You can also pass the third argument. It reflects the number of sequential differentiation
