@@ -66,7 +66,7 @@ Same way as with `Evaled`, consider `InnerSimplified` as a free-to-call property
 
 Extension: `string.Simplify()`.
 
-<h2>Conditions on the answer: `provided`</h2>
+## Conditions on the answer: `provided`
 
 A rewrite that removes a singularity carries a condition, so that the answer does not claim a
 value the input never had. `x/x` has no value at zero; `1` has one; so the simplified form says
