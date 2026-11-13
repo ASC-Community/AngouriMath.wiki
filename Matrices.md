@@ -321,7 +321,10 @@ AngouriMath.Entity+Matrix
 AngouriMath.Entity+Number+Integer
 ```
 
-Applying `Abs` onto a vector will compute its absolute length, as a sum of squares of its elements:
+Applying `Abs` onto a vector, a column or a row, computes its length: the square root of the sum of its components'
+squared moduli, `sqrt(|v_1|^2 + ... + |v_n|^2)`. A component that may be complex, such as a bare symbol, keeps its
+`abs`; a component known to be real, such as one declared with `domain(a, RR)`, is squared as it is. On any other
+matrix, `Abs` is taken entry by entry.
 ```cs
 using AngouriMath.Extensions;
 
@@ -330,7 +333,7 @@ Console.WriteLine("(| [ 2, 3, 6 ] |)".EvalNumerical());
 ```
 Output:
 ```
-sqrt(a ^ 2 + b ^ 2 + c ^ 2)
+sqrt(abs(a) ^ 2 + abs(b) ^ 2 + abs(c) ^ 2)
 7
 ```
 
