@@ -11,8 +11,12 @@ Console.WriteLine(expr.SolveEquation("x"));
 ```
 Output:
 ```
-{ (arcsin(b / 2) + 2 * pi * n_1) / a, (pi - arcsin(b / 2) + 2 * pi * n_1) / a }
+union({ (arcsin(b / 2) + 2 * pi * n) / a, (pi - arcsin(b / 2) + 2 * pi * n) / a }, n in ZZ)
 ```
+
+An equation with infinitely many roots is answered with all of them, as a union over the whole numbers `n`.
+Over the complex numbers that includes an exponential equation: `e^x = 2` is
+`union({ ln(2) + 2 * pi * i * n }, n in ZZ)`, and over the reals it is `{ ln(2) }`.
 
 Nonetheless, AM allows you to solve `Statement`s, be that equalities, inequalities, and more advanced cases.
 
