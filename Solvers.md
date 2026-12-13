@@ -49,12 +49,12 @@ Output:
 
 Adding another condition:
 ```cs
-Entity expr = "x4 = 16 and x in RR and x > 0 or x^a = 6";
+Entity expr = "x4 = 16 and x in RR and x > 0 or x^2 = 6";
 Console.WriteLine(expr.Solve("x"));
 ```
 Output:
 ```
-{ 2, 6 ^ (1 / a) }
+{ 2, sqrt(6), -sqrt(6) }
 ```
 
 Example with inequalities:
